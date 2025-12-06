@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Parking System</h1>
+
+<div class="form">
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="text" id="plate" placeholder="Plate Number">
+    <select id="type">
+        <option value="Car">Car</option>
+        <option value="Motorcycle">Motorcycle</option>
+    </select>
+    <button onclick="addVehicle()">Add Vehicle</button>
+</div>
+
+
+<h2>Parking List</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Plate</th>
+            <th>Type</th>
+            <th>Time In</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+</table>
+
+
+<script src="app.js"></script>
+</body>
+</html>
