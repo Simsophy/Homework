@@ -48,8 +48,18 @@ function displayVehicles() {
     tbody.innerHTML = "";
 
     vehicles.forEach((v, index) => {
+        const tr = document.createElement("tr");
+
+        // ⭐ DOUBLE CLICK TO EDIT THE ROW
+        tr.addEventListener("dblclick", function () {
+            editIndex = index;      // set row to edit
+            displayVehicles();      // rerender the table
+        });
+
         let rowContent;
+
         if (index === editIndex) {
+            // --- EDIT MODE ---
             rowContent = `
                 <td><input type="text" id="edit-name-${index}" value="${v.name}"></td>
                 <td><input type="text" id="edit-phone-${index}" value="${v.phone}"></td>
@@ -67,6 +77,7 @@ function displayVehicles() {
                 </td>
             `;
         } else {
+            // --- NORMAL MODE ---
             rowContent = `
                 <td>${v.name}</td>
                 <td>${v.phone}</td>
@@ -79,9 +90,12 @@ function displayVehicles() {
                 </td>
             `;
         }
-        tbody.innerHTML += `<tr>${rowContent}</tr>`;
+
+        tr.innerHTML = rowContent;
+        tbody.appendChild(tr);
     });
 }
+
 
 function editVehicle(index) {
     editIndex = index;
@@ -129,3 +143,56 @@ function removeVehicle(index) {
 }
 
 document.addEventListener("DOMContentLoaded", displayVehicles);
+function displayVehicles() {
+    const tbody = document.getElementById("table-body");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+
+    vehicles.forEach((v, index) => {
+        const tr = document.createElement("tr");
+
+        // ⭐ Double-click row → go to edit mode
+        tr.addEventListener("dblclick", () => {
+            editIndex = index;   // switch to edit mode
+            displayVehicles();   // re-render
+        });
+
+        let rowContent;
+
+        if (index === editIndex) {
+            // --- EDIT MODE ---
+            rowContent = `
+                <td><input type="text" id="edit-name-${index}" value="${v.name}"></td>
+                <td><input type="text" id="edit-phone-${index}" value="${v.phone}"></td>
+                <td><input type="text" id="edit-plate-${index}" value="${v.plate}"></td>
+                <td>
+                    <select id="edit-type-${index}">
+                        <option value="Car" ${v.type === "Car" ? "selected" : ""}>Car</option>
+                        <option value="Motorcycle" ${v.type === "Motorcycle" ? "selected" : ""}>Motorcycle</option>
+                    </select>
+                </td>
+                <td>${v.timeIn}</td>
+                <td>
+                    <button onclick="updateVehicle(${index})">Update</button>
+                    <button onclick="cancelEdit()">Cancel</button>
+                </td>
+            `;
+        } else {
+            // --- NORMAL MODE ---
+            rowContent = `
+                <td>${v.name}</td>
+                <td>${v.phone}</td>
+                <td>${v.plate}</td>
+                <td>${v.type}</td>
+                <td>${v.timeIn}</td>
+                <td>
+                    <button onclick="editVehicle(${index})">Edit</button>
+                    <button onclick="removeVehicle(${index})">Remove</button>
+                </td>
+            `;
+        }
+
+        tr.innerHTML = rowContent;
+        tbody.appendChild(tr);
+    });
+}
